@@ -1,0 +1,25 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+      - name: Generate demo reports
+        run: |
+          status=0
+          pc-health-check --demo --output "$RUNNER_TEMP" || status=$?
+          test "$status" -eq 1
+          test -s "$RUNNER_TEMP/pc-health-report-20261130-160000.html"
+          test -s "$RUNNER_TEMP/pc-health-report-20261130-160000.md"
