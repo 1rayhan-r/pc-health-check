@@ -254,8 +254,6 @@ def render_json(report: Report, summary: Summary | None = None) -> str:
         "fix_plan": [
             {**asdict(action), "status": action.status.value} for action in fix_plan(report)
         ],
-        "results": [
-            {**asdict(check), "status": check.status.value} for check in report.results
-        ],
+        "results": [{**asdict(check), "status": check.status.value} for check in report.results],
     }
     return json.dumps(data, indent=2, ensure_ascii=False, default=str) + "\n"

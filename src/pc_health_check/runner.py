@@ -1,5 +1,6 @@
 import platform
 from datetime import UTC, datetime
+from typing import Any
 
 from . import demo_data, windows
 from .checks import battery, defender, disk, memory_cpu, network, services, startup, updates, uptime
@@ -9,9 +10,10 @@ from .models import Report
 CHECKS = (disk, memory_cpu, uptime, startup, network, updates, services, battery, defender)
 
 
-def run_all(demo: bool, scenario: str = "typical") -> Report:
+def run_all(demo: bool, scenario: str = "typical", data: dict[str, Any] | None = None) -> Report:
+    """Run every check. Demo mode reads `data` (default: a fresh scenario snapshot)."""
     if demo:
-        ctx = Context(True, demo_data.GENERATED_AT, demo_data.snapshot(scenario))
+        ctx = Context(True, demo_data.GENERATED_AT, data or demo_data.snapshot(scenario))
         report = Report(
             ctx.generated_at,
             demo_data.HOSTNAME,

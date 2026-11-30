@@ -2,10 +2,13 @@ from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+from .fixes import BALANCED, GIB, POWER_SAVER
+
 GENERATED_AT = datetime(2026, 11, 30, 16, tzinfo=UTC)
 HOSTNAME = "RAYHAN-LAPTOP"
 OS_NAME = "Microsoft Windows 11 Home"
 OS_VERSION = "10.0.22631"
+TEMP = "C:\\Users\\Rayhan\\AppData\\Local\\Temp\\"
 
 
 def typical() -> dict[str, Any]:
@@ -81,6 +84,14 @@ def typical() -> dict[str, Any]:
         ],
         "battery": {"design": 56.2, "full": 43.8, "charge": 64, "state": "Discharging"},
         "defender": {"realtime": True, "antivirus": True, "updated": "2026-11-25"},
+        "temp": [
+            (TEMP + "SteamSetup\\depot_cache.bin", round(11.2 * GIB)),
+            (TEMP + "Zoom\\installer_6.2.msi", round(5.8 * GIB)),
+            (TEMP + "chrome_crashpad\\reports.dmp", round(4.1 * GIB)),
+            (TEMP + "WinGet\\cache.tmp", round(2.4 * GIB)),
+            (TEMP + "Teams\\logs.zip", round(1.1 * GIB)),
+        ],
+        "power_plan": POWER_SAVER,
     }
 
 
@@ -94,6 +105,8 @@ def healthy() -> dict[str, Any]:
     data["services"] = []
     data["battery"].update(full=53.1, charge=91, state="Charging")
     data["defender"]["updated"] = "2026-11-29"
+    data["temp"] = []
+    data["power_plan"] = BALANCED
     return data
 
 
