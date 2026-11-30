@@ -4,10 +4,14 @@ on: [push, pull_request]
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       matrix:
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.11", "3.13"]
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -15,6 +19,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
       - run: ruff check .
+      - run: mypy src
       - run: pytest -q
       - name: Generate demo reports
         run: |
@@ -33,3 +38,10 @@ jobs:
             python -m json.tool "$RUNNER_TEMP/${pair%%:*}/pc-health-report-20261130-160000.json" \
               > /dev/null
           done
+      - name: Live read-only scan on Windows
+        if: runner.os == 'Windows'
+        run: |
+          status=0
+          pc-health-check --format json --output "$RUNNER_TEMP/live" || status=$?
+          test "$status" -le 2
+          python -m json.tool "$RUNNER_TEMP"/live/pc-health-report-*.json > /dev/null

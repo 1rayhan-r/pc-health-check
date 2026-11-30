@@ -60,7 +60,9 @@ def collect() -> dict | None:
     except windows.WindowsQueryError:
         return data
     full_by_instance = {row["InstanceName"]: row["FullChargedCapacity"] for row in charged}
-    pairs = [(row["DesignedCapacity"], full_by_instance.get(row["InstanceName"])) for row in static]
+    pairs = [
+        (row["DesignedCapacity"], full_by_instance.get(row["InstanceName"], 0)) for row in static
+    ]
     if (
         pairs
         and len(pairs) == len(batteries)

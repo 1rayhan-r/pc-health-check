@@ -5,6 +5,7 @@ import webbrowser
 from collections.abc import Sequence
 from datetime import UTC
 from pathlib import Path
+from typing import NoReturn
 
 from . import ai
 from .demo_data import SCENARIOS
@@ -15,7 +16,7 @@ from .runner import run_all
 
 
 class Parser(argparse.ArgumentParser):
-    def error(self, message: str) -> None:
+    def error(self, message: str) -> NoReturn:
         self.print_usage(sys.stderr)
         self.exit(3, f"{self.prog}: error: {message}\n")
 
@@ -23,7 +24,7 @@ class Parser(argparse.ArgumentParser):
 def main(argv: Sequence[str] | None = None) -> int:
     parser = Parser(
         prog="pc-health-check",
-        description="Run read-only Windows diagnostics and save HTML and Markdown reports.",
+        description="Run read-only Windows diagnostics and save reports, or open the desktop app.",
     )
     parser.add_argument(
         "--demo",
@@ -69,7 +70,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument(
         "--open", action="store_true", help="open the HTML report in your browser when done"
     )
+    parser.add_argument(
+        "--gui", action="store_true", help="open the desktop app instead of writing reports"
+    )
     args = parser.parse_args(argv)
+    if args.gui:
+        from .gui import launch
+
+        return launch(args.demo)
     if args.ai == "ollama" and not ai.is_loopback(args.ai_url):
         parser.error("--ai-url must point to localhost so report data stays on this computer")
     if not args.demo and platform.system() != "Windows":

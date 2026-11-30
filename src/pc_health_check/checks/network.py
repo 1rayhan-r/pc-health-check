@@ -24,7 +24,7 @@ def collect() -> dict:
         )
     )
     stats = psutil.net_if_stats()
-    addresses = {}
+    addresses: dict[str, str] = {}
     for name, entries in psutil.net_if_addrs().items():
         if name not in stats or not stats[name].isup:
             continue
@@ -38,7 +38,7 @@ def collect() -> dict:
     gateway = route.get("Gateway")
     data = {
         "adapter": adapter,
-        "ip": addresses.get(adapter),
+        "ip": addresses.get(adapter or ""),
         "gateway": gateway,
         "ping": False,
         "dns": False,

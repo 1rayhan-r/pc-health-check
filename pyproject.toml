@@ -7,19 +7,25 @@ name = "pc-health-check"
 version = "1.1.0"
 description = "Read-only Windows helpdesk diagnostics with portable reports"
 requires-python = ">=3.11"
-dependencies = ["psutil>=5.9"]
+dependencies = ["psutil>=5.9", "pywebview>=5.3; sys_platform == 'win32'"]
 authors = [{name = "Rayhan Robin"}]
 readme = "README.md"
 license = "MIT"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["mypy>=1.10", "pytest>=8", "ruff>=0.6", "types-psutil"]
 
 [project.scripts]
 pc-health-check = "pc_health_check.cli:main"
 
+[project.gui-scripts]
+pc-health-check-gui = "pc_health_check.gui:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+pc_health_check = ["gui/*", "gui/*/*", "gui/*/*/*", "gui/*/*/*/*"]
 
 [tool.ruff]
 line-length = 100
@@ -30,3 +36,10 @@ select = ["E", "F", "I", "UP", "W"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.mypy]
+platform = "win32"  # live mode is Windows-only (winreg)
+
+[[tool.mypy.overrides]]
+module = ["webview"]
+ignore_missing_imports = true
