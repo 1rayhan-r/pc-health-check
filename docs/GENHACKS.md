@@ -73,7 +73,7 @@ CAD 1,050 in cash plus sponsor credits and licences.
 | 3rd | CAD 150 |
 | Each of the four track winners | CAD 50 |
 
-Sponsor extras include Momen, Formaloo, Deployxa, MojoAuth, CodeCrafters, Adaption Lab and Mobbin credits or licences. A Deployxa prize has details "coming soon" and requires opting in at submission if the project is deployed on Deployxa; PC Health Check is a local CLI, so this probably does not apply.
+Sponsor extras include Momen, Formaloo, Deployxa, MojoAuth, CodeCrafters, Adaption Lab and Mobbin credits or licences. A Deployxa prize has details "coming soon" and requires opting in at submission if the project is deployed on Deployxa; PC Health Check is a local desktop app and CLI, so this probably does not apply.
 
 ## What this means for PC Health Check
 
@@ -81,12 +81,12 @@ Sponsor extras include Momen, Formaloo, Deployxa, MojoAuth, CodeCrafters, Adapti
 | --- | --- | --- |
 | Started during the hackathon | First commit in this repository is dated 30 Nov 2026 | Confirm the project was not started before 1 Nov 2026 |
 | List AI tools and libraries | README and `docs/SUBMISSION.md` list OpenAI Codex, Devin, psutil and optional Ollama | Done; keep the list current |
-| Track | Recommended: **AI, Agentic Systems, Cybersecurity, and Dev Tools** (Defender and update checks, optional local AI summary, scriptable CLI with JSON output) | Choose on Devpost |
-| Demo video, 3 min max | `docs/DEMO-SCRIPT.md` is a 2-minute script using `--demo` scenarios | Record and upload to YouTube or Vimeo with embedding on |
+| Track | Recommended: **AI, Agentic Systems, Cybersecurity, and Dev Tools** (Defender and update checks, safe Fix-it actions with Undo, optional local AI summary, scriptable CLI with JSON output) | Choose on Devpost |
+| Demo video, 3 min max | `docs/DEMO-SCRIPT.md` is a 2-minute script and shot list using the desktop app in demo mode | Record and upload to YouTube or Vimeo with embedding on |
 | Code link | Public GitHub repository | Make sure the repo is public before submitting |
 | Project page | Draft in `docs/SUBMISSION.md` | Paste into Devpost and add screenshots |
-| Impact | Plain-English summary and ordered fix plan for non-technical users | Done |
-| Technical execution | 9 read-only checks, tests and CI on Python 3.11 and 3.13 | Done |
+| Impact | Plain-English summary, ordered fix plan and safe one-click fixes for students with slow laptops | Done |
+| Technical execution | 9 read-only checks, Fix-it actions with confirmation and Undo, tests, mypy and CI on Ubuntu and Windows | Done; try the fixes on a real Windows laptop before recording |
 | Creativity | Health score, privacy-first local AI option with offline fallback | Done |
-| Presentation | Redesigned HTML report, three demo scenarios, demo script | Done |
+| Presentation | Desktop app, three demo scenarios, HTML report, screenshots and GIF, demo script | Done |
 | Team members | Add everyone on Devpost | To do at submission |

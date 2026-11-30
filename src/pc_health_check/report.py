@@ -141,7 +141,7 @@ def render_html(report: Report, summary: Summary | None = None) -> str:
   <p>{escape(check.summary)}</p>{tip}{listing}
 </article>""")
     demo = '<span class="demo">DEMO REPORT</span>' if report.mode == "demo" else ""
-    status = report.worst_status()
+    worst = report.worst_status()
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -164,8 +164,8 @@ def render_html(report: Report, summary: Summary | None = None) -> str:
     <div><strong>{score}</strong><span>/100 · {label}</span></div>
   </div>
 </header>
-<section class="overall {status.value}" aria-label="Overall status">
-  <h2>{LABELS[status]}</h2>
+<section class="overall {worst.value}" aria-label="Overall status">
+  <h2>{LABELS[worst]}</h2>
   <p>{escape(report.overall_summary())}</p>
   <div class="counts">{chips}</div>
 </section>
@@ -234,10 +234,10 @@ def render_markdown(report: Report, summary: Summary | None = None) -> str:
     return "\n".join(lines)
 
 
-def render_json(report: Report, summary: Summary | None = None) -> str:
+def report_data(report: Report, summary: Summary | None = None) -> dict[str, object]:
     summary = summary or offline_summary(report)
     score = health_score(report)
-    data = {
+    return {
         "tool": "pc-health-check",
         "mode": report.mode,
         "generated_at": report.generated_at.isoformat(),
@@ -254,8 +254,10 @@ def render_json(report: Report, summary: Summary | None = None) -> str:
         "fix_plan": [
             {**asdict(action), "status": action.status.value} for action in fix_plan(report)
         ],
-        "results": [
-            {**asdict(check), "status": check.status.value} for check in report.results
-        ],
+        "results": [{**asdict(check), "status": check.status.value} for check in report.results],
     }
+
+
+def render_json(report: Report, summary: Summary | None = None) -> str:
+    data = report_data(report, summary)
     return json.dumps(data, indent=2, ensure_ascii=False, default=str) + "\n"

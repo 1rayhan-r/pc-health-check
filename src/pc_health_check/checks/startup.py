@@ -7,16 +7,19 @@ ID, NAME = "startup", "Startup apps"
 
 @guarded(ID, NAME)
 def run(ctx: Context) -> CheckResult:
-    items = (
-        ctx.data[ID]
-        if ctx.demo
-        else windows.rows(
-            windows.query_json(
-                "Get-CimInstance Win32_StartupCommand | Select-Object Name,Command,Location "
-                "| ConvertTo-Json -Compress"
-            )
+    if ctx.demo:
+        items = [item for item in ctx.data[ID] if item.get("Enabled", True)]
+    else:
+        disabled = windows.disabled_startup()
+        query = (
+            "Get-CimInstance Win32_StartupCommand | Select-Object Name,Command,Location "
+            "| ConvertTo-Json -Compress"
         )
-    )
+        items = [
+            item
+            for item in windows.rows(windows.query_json(query))
+            if str(item.get("Name", "")).lower() not in disabled
+        ]
     status = high(len(items), 15, 30)
     details = []
     for item in items:
@@ -31,7 +34,7 @@ def run(ctx: Context) -> CheckResult:
         ID,
         NAME,
         status,
-        f"{len(items)} startup apps are registered.",
+        f"{len(items)} apps open at sign-in.",
         "" if status is Status.PASS else suggestion,
         details,
     )

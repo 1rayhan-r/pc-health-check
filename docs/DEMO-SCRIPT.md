@@ -4,22 +4,36 @@ GenHacks allows up to 3 minutes; this script runs about 2:00. It uses demo mode,
 
 **Before recording**
 
-- `pip install .` in a fresh virtual environment, then run each command once so nothing is slow on camera.
-- Use a large terminal font (18 pt or more) and a clean browser window.
+- `pip install .` in a fresh virtual environment, then open `pc-health-check --gui --demo` once so nothing is slow on camera.
+- Use a 1920x1080 screen, the app window at about 1280x800, and a large terminal font (18 pt or more).
 - Record with OBS Studio (listed in the GenHacks resources) at 1080p. Upload to YouTube or Vimeo with embedding turned on.
 
-| Time | On screen | Narration |
-| --- | --- | --- |
-| 0:00–0:12 | Title card: "PC Health Check — a read-only PC check-up in plain English" | "When a computer gets slow or unsafe, most people don't know where to start. PC Health Check runs a safe, read-only check-up on a Windows PC and explains the results in plain English." |
-| 0:12–0:30 | Terminal: `pc-health-check --demo --open` | "This is demo mode, with a fictional laptop, so you can try it on any computer. Nine checks run in seconds: disk, memory and CPU, uptime, startup apps, network, Windows Update, services, battery and Microsoft Defender. Nothing on the computer is changed." |
-| 0:30–0:55 | Browser: HTML report header, score ring, "In plain English" card | "The report gives a health score out of 100 and a short summary anyone can read. This laptop scores 61, fair: nothing is urgent, but seven areas need attention." |
-| 0:55–1:15 | Scroll to "Fix these first", then open one check card and its details | "Next is a fix plan, ordered by importance, with rough times. Security comes first: installing pending updates matters more than a slow boot. Each check has the evidence and a step-by-step tip." |
-| 1:15–1:35 | Terminal: `pc-health-check --demo critical --open`, then the red report | "Here is a laptop in trouble. Real-time antivirus protection is off, the drive is almost full and the last update was over three months ago. The score drops to 21 and the first step is to turn Defender back on." |
-| 1:35–1:50 | Terminal: `pc-health-check --demo --ai ollama` (only if Ollama is installed; otherwise show the `--help` text for `--ai`) | "If you want an AI-written summary, it can ask a local model through Ollama. Only check names and summaries are sent, and only to localhost. If no model is running, it falls back to the offline summary." |
-| 1:50–2:00 | GitHub repo page with the CI badge or Actions tab | "It's open source, tested in CI, and on a real Windows PC you just run `pc-health-check`. Thanks for watching." |
+## Script
+
+| Time | Shot | On screen | Narration |
+| --- | --- | --- | --- |
+| 0:00–0:10 | 1. Title card | "PC Health Check: find out why your laptop is slow" | "Lots of students study on old laptops that take forever to start. PC Health Check finds out why, in plain English, and fixes the common causes safely." |
+| 0:10–0:25 | 2. Terminal, then app window | Type `pc-health-check --gui --demo`; the window opens and the score ring fills to 61 | "This is demo mode: a fictional laptop, so you can try it anywhere. Nine read-only checks run in seconds and give a score out of 100. This one is fair, 61." |
+| 0:25–0:40 | 3. Hero, demo switcher | Click Critical, then Typical | "Judges can switch between a healthy, a typical and a critical laptop. The critical one scores 21 because antivirus protection is off." |
+| 0:40–1:05 | 4. Fixes section | Click Review 3 fixes; pause on the startup-apps card and its list of apps | "Here are the fixes. Each card says exactly what it changes: these ten apps open at sign-in and slow everything down. They stay installed." |
+| 1:05–1:25 | 5. Confirmation, toast, Undo | Click Fix it on startup apps, read the dialog, click Turn off apps; the card changes to Undo this fix | "Nothing happens until you confirm. The dialog repeats what changes and how to undo it. Done, and Undo is right there. On Windows it works the same way Task Manager does." |
+| 1:25–1:40 | 6. Restore point and temp files | Point at Restore point first, then Fix it on temporary files and its warning | "You can make a System Restore point first. Deleting temp files can't be undone, so the dialog says that before you agree." |
+| 1:40–1:52 | 7. Checks and plan | Scroll through the nine check cards, open one "What to do", then the plan | "Every check is explained in plain English, with a plan ordered by what matters most." |
+| 1:52–2:00 | 8. GitHub repo | Repo page with the CI badge | "It's open source and tested on Windows in CI. On your own laptop, just run pc-health-check-gui. Thanks for watching." |
+
+## Shot list
+
+1. Title card, static, 10 s.
+2. Terminal typing the command, cut to the app window as the score ring animates.
+3. Close-up of the score card while switching demo laptops.
+4. Slow scroll to the fixes; hold on the startup-apps card.
+5. Confirmation dialog full frame; then the toast and the Undo card.
+6. Restore-point card; temp-files dialog with "cannot be restored" visible.
+7. Checks section on the dark background; one card expanded; plan list.
+8. Browser on the GitHub repo, CI badge in view.
 
 **Tips**
 
-- Only show the AI step if you actually run it on camera. Do not claim results you did not record.
-- If you film live mode on your own PC, blur the computer name, IP addresses and startup commands first.
+- If you film live mode on your own PC, blur the computer name, IP addresses and startup app names first, and only click fixes you really want applied.
+- Do not claim results you did not record.
 - Keep cuts tight. Judges score presentation at 25%, so clarity beats extra features.
