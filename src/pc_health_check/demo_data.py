@@ -1,0 +1,83 @@
+from datetime import UTC, datetime, timedelta
+from typing import Any
+
+GENERATED_AT = datetime(2026, 11, 30, 16, tzinfo=UTC)
+HOSTNAME = "RAYHAN-LAPTOP"
+OS_NAME = "Microsoft Windows 11 Home"
+OS_VERSION = "10.0.22631"
+
+
+def snapshot() -> dict[str, Any]:
+    names = (
+        "OneDrive",
+        "Discord",
+        "Steam",
+        "Spotify",
+        "Adobe Updater",
+        "Microsoft Teams",
+        "NVIDIA App",
+        "Realtek HD Audio",
+        "Windows Security",
+        "Phone Link",
+        "Zoom",
+        "Dropbox",
+        "Epic Games Launcher",
+        "Logitech Options+",
+        "Intel Graphics Command Center",
+        "Microsoft Edge",
+        "PowerToys",
+        "Xbox",
+    )
+    return {
+        "disk": [("C:", 256, 28.4), ("D:", 512, 240)],
+        "memory_cpu": {
+            "total": 16,
+            "used": 13.5,
+            "ram": 84.375,
+            "cpu": 32,
+            "top_memory": [
+                ("Msedge.exe", 4216, 13.125, 2.1),
+                ("Chrome.exe", 8240, 9.375, 1.5),
+                ("Teams.exe", 5160, 6.875, 1.1),
+                ("Python.exe", 9204, 3.75, 0.6),
+                ("Explorer.exe", 1520, 2.5, 0.4),
+            ],
+            "top_cpu": [
+                ("Msedge.exe", 4216, 12),
+                ("Chrome.exe", 8240, 7),
+                ("Teams.exe", 5160, 4),
+                ("Python.exe", 9204, 3),
+                ("Explorer.exe", 1520, 1),
+            ],
+        },
+        "uptime": (GENERATED_AT - timedelta(days=11, hours=4)).timestamp(),
+        "startup": [{"Name": name} for name in names],
+        "network": {
+            "adapter": "Wi-Fi",
+            "ip": "192.168.1.84",
+            "gateway": "192.168.1.1",
+            "ping": True,
+            "latency": 12,
+            "dns": True,
+            "internet": True,
+        },
+        "updates": {
+            "installed": "2026-10-12",
+            "pending": [
+                "2026-11 Cumulative Update for Windows 11 Version 23H2",
+                ".NET Framework Security Update",
+                "Microsoft Defender Antivirus Security Intelligence Update",
+            ],
+        },
+        "services": [
+            {"Name": "SysMain", "DisplayName": "SysMain", "StartMode": "Auto", "State": "Stopped"},
+            {
+                "Name": "WSearch",
+                "DisplayName": "Windows Search",
+                "StartMode": "Auto",
+                "State": "Stopped",
+            },
+        ],
+        "battery": {"design": 56.2, "full": 43.8, "charge": 64, "state": "Discharging"},
+        "defender": {"realtime": True, "antivirus": True, "updated": "2026-11-25"},
+    }

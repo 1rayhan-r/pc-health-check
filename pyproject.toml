@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pc-health-check"
+version = "1.0.0"
+description = "Read-only Windows helpdesk diagnostics with portable reports"
+requires-python = ">=3.11"
+dependencies = ["psutil>=5.9"]
+authors = [{name = "Rayhan Robin"}]
+readme = "README.md"
+license = "MIT"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+pc-health-check = "pc_health_check.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
