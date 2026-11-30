@@ -21,7 +21,8 @@ def run(ctx: Context) -> CheckResult:
         ID,
         NAME,
         status,
-        f"Windows has been running for {days} days, {hours} hours.",
+        f"Windows has been running for {days} day{'' if days == 1 else 's'}, "
+        f"{hours} hour{'' if hours == 1 else 's'}.",
         "" if status is Status.PASS else suggestion,
         [f"Last boot · {datetime.fromtimestamp(boot, UTC):%d %b %Y, %H:%M UTC}"],
     )

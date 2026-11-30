@@ -9,9 +9,9 @@ from .models import Report
 CHECKS = (disk, memory_cpu, uptime, startup, network, updates, services, battery, defender)
 
 
-def run_all(demo: bool) -> Report:
+def run_all(demo: bool, scenario: str = "typical") -> Report:
     if demo:
-        ctx = Context(True, demo_data.GENERATED_AT, demo_data.snapshot())
+        ctx = Context(True, demo_data.GENERATED_AT, demo_data.snapshot(scenario))
         report = Report(
             ctx.generated_at,
             demo_data.HOSTNAME,

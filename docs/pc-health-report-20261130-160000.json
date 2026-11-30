@@ -1,0 +1,293 @@
+{
+  "tool": "pc-health-check",
+  "mode": "demo",
+  "generated_at": "2026-11-30T16:00:00+00:00",
+  "hostname": "RAYHAN-LAPTOP",
+  "os": {
+    "name": "Microsoft Windows 11 Home",
+    "version": "10.0.22631"
+  },
+  "overall": {
+    "status": "warn",
+    "label": "ATTENTION",
+    "summary": "7 warnings, 0 failures — attention recommended",
+    "score": 61,
+    "grade": "Fair"
+  },
+  "plain_summary": {
+    "text": "This computer scores 61/100, which is fair. Nothing is urgent, but 7 areas could use attention. The most important are Windows updates, storage and background services. Network connection and antivirus protection look fine. Start here: Install pending Windows updates. Updates patch security holes that attackers use.",
+    "source": "built-in offline rules"
+  },
+  "fix_plan": [
+    {
+      "check_id": "updates",
+      "status": "warn",
+      "title": "Install pending Windows updates",
+      "why": "Updates patch security holes that attackers use.",
+      "minutes": "20 min"
+    },
+    {
+      "check_id": "disk",
+      "status": "warn",
+      "title": "Free up space on the nearly full drive",
+      "why": "Windows needs spare room for updates and temporary files.",
+      "minutes": "10 min"
+    },
+    {
+      "check_id": "services",
+      "status": "warn",
+      "title": "Review stopped Windows services",
+      "why": "Stopped services can turn off search, security or networking features.",
+      "minutes": "10 min"
+    },
+    {
+      "check_id": "memory_cpu",
+      "status": "warn",
+      "title": "Close the apps using the most memory",
+      "why": "When memory runs out, everything slows down.",
+      "minutes": "2 min"
+    },
+    {
+      "check_id": "uptime",
+      "status": "warn",
+      "title": "Restart the computer",
+      "why": "A restart finishes updates and clears stuck programs.",
+      "minutes": "5 min"
+    },
+    {
+      "check_id": "startup",
+      "status": "warn",
+      "title": "Turn off startup apps you do not need",
+      "why": "Fewer startup apps means a faster boot.",
+      "minutes": "5 min"
+    },
+    {
+      "check_id": "battery",
+      "status": "warn",
+      "title": "Plan for a battery replacement",
+      "why": "A worn battery runs out faster and can shut the laptop down suddenly.",
+      "minutes": "Plan ahead"
+    }
+  ],
+  "results": [
+    {
+      "id": "disk",
+      "name": "Disk space",
+      "status": "warn",
+      "summary": "C: running low on free space.",
+      "suggestion": "Free up space on C: by emptying the Recycle Bin, removing unused programs, and moving large files to another drive.",
+      "details": [
+        "C: · 28.4 GiB free of 256 GiB (11.1%)",
+        "D: · 240 GiB free of 512 GiB (46.9%)"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "memory_cpu",
+      "name": "Memory and CPU",
+      "status": "warn",
+      "summary": "RAM is 84.4% used and CPU is at 32%.",
+      "suggestion": "Close unused apps and check Task Manager for the listed processes. Restart if usage stays high and the cause is unclear.",
+      "details": [
+        "RAM · 13.5 of 16 GiB used.",
+        "Memory · Msedge.exe (PID 4216) · 13.1% (2.1 GiB)",
+        "Memory · Chrome.exe (PID 8240) · 9.4% (1.5 GiB)",
+        "Memory · Teams.exe (PID 5160) · 6.9% (1.1 GiB)",
+        "Memory · Python.exe (PID 9204) · 3.8% (0.6 GiB)",
+        "Memory · Explorer.exe (PID 1520) · 2.5% (0.4 GiB)",
+        "CPU · Msedge.exe (PID 4216) · 12%",
+        "CPU · Chrome.exe (PID 8240) · 7%",
+        "CPU · Teams.exe (PID 5160) · 4%",
+        "CPU · Python.exe (PID 9204) · 3%",
+        "CPU · Explorer.exe (PID 1520) · 1%"
+      ],
+      "metrics": {
+        "total": 16,
+        "used": 13.5,
+        "ram": 84.375,
+        "cpu": 32,
+        "top_memory": [
+          [
+            "Msedge.exe",
+            4216,
+            13.125,
+            2.1
+          ],
+          [
+            "Chrome.exe",
+            8240,
+            9.375,
+            1.5
+          ],
+          [
+            "Teams.exe",
+            5160,
+            6.875,
+            1.1
+          ],
+          [
+            "Python.exe",
+            9204,
+            3.75,
+            0.6
+          ],
+          [
+            "Explorer.exe",
+            1520,
+            2.5,
+            0.4
+          ]
+        ],
+        "top_cpu": [
+          [
+            "Msedge.exe",
+            4216,
+            12
+          ],
+          [
+            "Chrome.exe",
+            8240,
+            7
+          ],
+          [
+            "Teams.exe",
+            5160,
+            4
+          ],
+          [
+            "Python.exe",
+            9204,
+            3
+          ],
+          [
+            "Explorer.exe",
+            1520,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "id": "uptime",
+      "name": "System uptime",
+      "status": "warn",
+      "summary": "Windows has been running for 11 days, 4 hours.",
+      "suggestion": "Restart Windows to finish pending updates and clear stuck memory. Save your work first.",
+      "details": [
+        "Last boot · 19 Nov 2026, 12:00 UTC"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "startup",
+      "name": "Startup apps",
+      "status": "warn",
+      "summary": "18 startup apps are registered.",
+      "suggestion": "Disable unused startup apps in Task Manager → Startup apps to speed up boot.",
+      "details": [
+        "OneDrive",
+        "Discord",
+        "Steam",
+        "Spotify",
+        "Adobe Updater",
+        "Microsoft Teams",
+        "NVIDIA App",
+        "Realtek HD Audio",
+        "Windows Security",
+        "Phone Link",
+        "Zoom",
+        "Dropbox",
+        "Epic Games Launcher",
+        "Logitech Options+",
+        "Intel Graphics Command Center",
+        "Microsoft Edge",
+        "PowerToys",
+        "Xbox"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "network",
+      "name": "Network connectivity",
+      "status": "pass",
+      "summary": "Network and internet tests passed.",
+      "suggestion": "",
+      "details": [
+        "Adapter · Wi-Fi",
+        "IPv4 · 192.168.1.84",
+        "Gateway · 192.168.1.1",
+        "Gateway ping · OK (12 ms)",
+        "DNS (example.com) · OK",
+        "Microsoft connectivity test · OK"
+      ],
+      "metrics": {
+        "adapter": "Wi-Fi",
+        "ip": "192.168.1.84",
+        "gateway": "192.168.1.1",
+        "ping": true,
+        "latency": 12,
+        "dns": true,
+        "internet": true
+      }
+    },
+    {
+      "id": "updates",
+      "name": "Windows Update",
+      "status": "warn",
+      "summary": "Last update 49 days ago; 3 pending.",
+      "suggestion": "Open Settings → Windows Update and install pending updates, then restart.",
+      "details": [
+        "Last installed update · 2026-10-12 (49 days ago)",
+        "Pending updates · 3",
+        "2026-11 Cumulative Update for Windows 11 Version 23H2",
+        ".NET Framework Security Update",
+        "Microsoft Defender Antivirus Security Intelligence Update"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "services",
+      "name": "Windows services",
+      "status": "warn",
+      "summary": "2 stopped automatic services need review.",
+      "suggestion": "In services.msc, check why the service stopped. If it is a core Windows service, set it back to Automatic and start it, or run sfc /scannow if it keeps stopping.",
+      "details": [
+        "SysMain · Automatic, stopped",
+        "Windows Search (WSearch) · Automatic, stopped"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "battery",
+      "name": "Battery health",
+      "status": "warn",
+      "summary": "Battery health is 77.9% of design capacity.",
+      "suggestion": "A worn battery may need replacement. Calibrate by a full charge, and check Windows Settings → System → Power.",
+      "details": [
+        "Charge · 64%",
+        "State · Discharging",
+        "Capacity · 43.8 Wh full charge / 56.2 Wh design"
+      ],
+      "metrics": {
+        "design": 56.2,
+        "full": 43.8,
+        "charge": 64,
+        "state": "Discharging",
+        "health": 77.93594306049822
+      }
+    },
+    {
+      "id": "defender",
+      "name": "Microsoft Defender",
+      "status": "pass",
+      "summary": "Protection is on and signatures are 5 days old.",
+      "suggestion": "",
+      "details": [
+        "Real-time protection · On",
+        "Antivirus · On",
+        "Signatures · 2026-11-25 (5 days ago)"
+      ],
+      "metrics": {}
+    }
+  ]
+}

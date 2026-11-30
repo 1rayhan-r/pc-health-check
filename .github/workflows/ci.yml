@@ -23,3 +23,13 @@ jobs:
           test "$status" -eq 1
           test -s "$RUNNER_TEMP/pc-health-report-20261130-160000.html"
           test -s "$RUNNER_TEMP/pc-health-report-20261130-160000.md"
+      - name: Check demo scenarios and JSON export
+        run: |
+          for pair in healthy:0 typical:1 critical:2; do
+            status=0
+            pc-health-check --demo "${pair%%:*}" --format all --output "$RUNNER_TEMP/${pair%%:*}" \
+              || status=$?
+            test "$status" -eq "${pair##*:}"
+            python -m json.tool "$RUNNER_TEMP/${pair%%:*}/pc-health-report-20261130-160000.json" \
+              > /dev/null
+          done
