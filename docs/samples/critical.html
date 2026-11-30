@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PC Health Check</title>
+<style>
+:root { --bg: #F4F6F8; --card: #FFFFFF; --text: #0F172A; --muted: #475569; --line: #DBE3EB;
+        --hero: #0F172A; --hero-text: #CBD5E1; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0B1120; --card: #111827; --text: #E2E8F0; --muted: #94A3B8;
+          --line: #1F2937; --hero: #020617; --hero-text: #94A3B8; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+       font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; }
+main { max-width: 920px; margin: auto; padding: 32px 20px; }
+header { background: var(--hero); color: white; border-radius: 16px; padding: 28px 32px;
+         display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+header .title { flex: 1 1 320px; }
+header p { margin: 4px 0 0; color: var(--hero-text); }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.2; }
+h2.section { font-size: 1.05rem; letter-spacing: .06em; text-transform: uppercase;
+             color: var(--muted); margin: 28px 0 0; }
+.demo { display: inline-block; border: 1px solid #FBBF24; color: #FDE68A;
+        margin-bottom: 12px; padding: 2px 10px; border-radius: 20px;
+        font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
+.pass { --accent: #059669; --ink: #065F46; --tint: #ECFDF5; }
+.warn { --accent: #D97706; --ink: #92400E; --tint: #FFFBEB; }
+.fail { --accent: #DC2626; --ink: #991B1B; --tint: #FEF2F2; }
+.skip { --accent: #64748B; --ink: #475569; --tint: #F1F5F9; }
+.score { --pct: 0; width: 132px; height: 132px; border-radius: 50%; flex: none;
+         display: grid; place-items: center; text-align: center;
+         background: conic-gradient(var(--accent) calc(var(--pct) * 1%), #334155 0); }
+.score div { width: 104px; height: 104px; border-radius: 50%; background: var(--hero);
+             display: grid; place-content: center; }
+.score strong { font-size: 2.2rem; line-height: 1; }
+.score span { color: var(--hero-text); font-size: .8rem; }
+.overall, article, .plain, .plan { margin-top: 16px; padding: 22px 26px; border-radius: 12px;
+                                   border: 1px solid var(--line); background: var(--card); }
+.overall { background: var(--tint); color: #0F172A; border-left: 5px solid var(--accent); }
+.overall h2 { color: var(--ink); font-size: 1.65rem; letter-spacing: .035em; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.counts span, .badge { color: var(--ink); background: var(--tint);
+                      border: 1px solid var(--accent); padding: 2px 9px;
+                      border-radius: 8px; font-size: .82rem; font-weight: 700; }
+.plain p { font-size: 1.08rem; }
+.source { margin-top: 10px; color: var(--muted); font-size: .82rem; }
+.plan ol { margin: 0; padding-left: 0; list-style: none; counter-reset: step; }
+.plan li { counter-increment: step; display: grid; grid-template-columns: 36px 1fr auto;
+           gap: 4px 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.plan li:first-child { border-top: 0; }
+.plan li::before { content: counter(step); grid-row: span 2; width: 28px; height: 28px;
+                   border-radius: 50%; display: grid; place-items: center; font-weight: 700;
+                   color: white; background: var(--accent); }
+.plan small { grid-column: 2; color: var(--muted); }
+.plan .time { grid-row: 1; grid-column: 3; color: var(--muted); font-size: .85rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 0 16px; }
+article.skip { color: var(--muted); }
+article { border-top: 4px solid var(--accent); }
+.heading { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+h3 { font-size: 1.16rem; }
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+ul { margin: 6px 0 0; padding-left: 22px; color: var(--muted); overflow-wrap: anywhere; }
+.tip { margin-top: 14px; border-left: 3px solid var(--accent); background: var(--tint);
+       color: #0F172A; padding: 9px 14px; border-radius: 4px; }
+.tip strong { display: block; color: var(--ink); }
+footer { margin: 24px 0 0; color: var(--muted); font-size: .85rem; }
+@media (max-width: 500px) {
+  main { padding: 14px; }
+  header, .overall, article, .plain, .plan { padding: 16px; }
+  .grid { grid-template-columns: 1fr; }
+}
+@media print {
+  :root { --bg: white; --card: white; --text: #0F172A; --muted: #334155; --hero: white;
+          --hero-text: #334155; }
+  main { max-width: none; padding: 0; }
+  header, .demo { color: #0F172A; border: 1px solid var(--line); }
+  details > ul { display: block; }
+  article, .overall, .plan li { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="title">
+  <span class="demo">DEMO REPORT</span>
+  <h1>PC Health Check</h1>
+  <p>RAYHAN-LAPTOP · Microsoft Windows 11 Home (10.0.22631)
+     · 30 Nov 2026, 16:00 UTC</p>
+  </div>
+  <div class="score fail" style="--pct: 21" role="img"
+       aria-label="Health score 21 out of 100, Poor">
+    <div><strong>21</strong><span>/100 · Poor</span></div>
+  </div>
+</header>
+<section class="overall fail" aria-label="Overall status">
+  <h2>ACTION NEEDED</h2>
+  <p>2 warnings, 7 failures — action needed</p>
+  <div class="counts"><span class="pass">Pass 0</span><span class="warn">Warn 2</span><span class="fail">Fail 7</span></div>
+</section>
+<h2 class="section">In plain English</h2>
+<section class="plain" aria-label="Plain-English summary">
+  <p>This computer scores 21/100, which is poor. 9 areas need attention and 7 are urgent. The most important are antivirus protection, Windows updates and storage. Start here: Turn on Microsoft Defender and update it. Antivirus blocks malware before it can run.</p>
+  <p class="source">Summary: built-in offline rules. Check the results below before acting.</p>
+</section>
+<h2 class="section">Fix these first</h2><section class="plan" aria-label="Fix plan"><ol><li class="fail"><strong>Turn on Microsoft Defender and update it</strong><span class="time">3 min</span><small>Antivirus blocks malware before it can run.</small></li><li class="fail"><strong>Install pending Windows updates</strong><span class="time">20 min</span><small>Updates patch security holes that attackers use.</small></li><li class="fail"><strong>Free up space on the nearly full drive</strong><span class="time">10 min</span><small>Windows needs spare room for updates and temporary files.</small></li><li class="fail"><strong>Review stopped Windows services</strong><span class="time">10 min</span><small>Stopped services can turn off search, security or networking features.</small></li><li class="fail"><strong>Close the apps using the most memory</strong><span class="time">2 min</span><small>When memory runs out, everything slows down.</small></li><li class="fail"><strong>Restart the computer</strong><span class="time">5 min</span><small>A restart finishes updates and clears stuck programs.</small></li><li class="fail"><strong>Plan for a battery replacement</strong><span class="time">Plan ahead</span><small>A worn battery runs out faster and can shut the laptop down suddenly.</small></li><li class="warn"><strong>Check the Wi-Fi or cable and DNS settings</strong><span class="time">5 min</span><small>A weak connection breaks updates, browsing and sign-ins.</small></li><li class="warn"><strong>Turn off startup apps you do not need</strong><span class="time">5 min</span><small>Fewer startup apps means a faster boot.</small></li></ol></section>
+<h2 class="section">All checks</h2>
+<section class="grid" aria-label="Check results">
+
+<article class="fail">
+  <div class="heading"><span class="badge">FAIL</span>
+  <h3>Disk space</h3></div>
+  <p>C: running low on free space.</p><div class="tip"><strong>What to do</strong>Free up space on C: by emptying the Recycle Bin, removing unused programs, and moving large files to another drive.</div><details><summary>Details (2)</summary><ul><li>C: · 3.1 GiB free of 256 GiB (1.2%)</li><li>D: · 240 GiB free of 512 GiB (46.9%)</li></ul></details>
+</article>
+<article class="fail">
+  <div class="heading"><span class="badge">FAIL</span>
+  <h3>Memory and CPU</h3></div>
+  <p>RAM is 94.4% used and CPU is at 97%.</p><div class="tip"><strong>What to do</strong>Close unused apps and check Task Manager for the listed processes. Restart if usage stays high and the cause is unclear.</div><details><summary>Details (11)</summary><ul><li>RAM · 15.1 of 16 GiB used.</li><li>Memory · Msedge.exe (PID 4216) · 13.1% (2.1 GiB)</li><li>Memory · Chrome.exe (PID 8240) · 9.4% (1.5 GiB)</li><li>Memory · Teams.exe (PID 5160) · 6.9% (1.1 GiB)</li><li>Memory · Python.exe (PID 9204) · 3.8% (0.6 GiB)</li><li>Memory · Explorer.exe (PID 1520) · 2.5% (0.4 GiB)</li><li>CPU · Msedge.exe (PID 4216) · 12%</li><li>CPU · Chrome.exe (PID 8240) · 7%</li><li>CPU · Teams.exe (PID 5160) · 4%</li><li>CPU · Python.exe (PID 9204) · 3%</li><li>CPU · Explorer.exe (PID 1520) · 1%</li></ul></details>
+</article>
+<article class="fail">
+  <div class="heading"><span class="badge">FAIL</span>
+  <h3>System uptime</h3></div>
+  <p>Windows has been running for 41 days, 7 hours.</p><div class="tip"><strong>What to do</strong>Restart Windows to finish pending updates and clear stuck memory. Save your work first.</div><details><summary>Details (1)</summary><ul><li>Last boot · 20 Oct 2026, 09:00 UTC</li></ul></details>
+</article>
+<article class="warn">
+  <div class="heading"><span class="badge">WARN</span>
+  <h3>Startup apps</h3></div>
+  <p>18 startup apps are registered.</p><div class="tip"><strong>What to do</strong>Disable unused startup apps in Task Manager → Startup apps to speed up boot.</div><details><summary>Details (18)</summary><ul><li>OneDrive</li><li>Discord</li><li>Steam</li><li>Spotify</li><li>Adobe Updater</li><li>Microsoft Teams</li><li>NVIDIA App</li><li>Realtek HD Audio</li><li>Windows Security</li><li>Phone Link</li><li>Zoom</li><li>Dropbox</li><li>Epic Games Launcher</li><li>Logitech Options+</li><li>Intel Graphics Command Center</li><li>Microsoft Edge</li><li>PowerToys</li><li>Xbox</li></ul></details>
+</article>
+<article class="warn">
+  <div class="heading"><span class="badge">WARN</span>
+  <h3>Network connectivity</h3></div>
+  <p>Internet works, but a local network test failed.</p><div class="tip"><strong>What to do</strong>Check your DNS settings. If permitted, try a resolver such as 1.1.1.1.</div><details><summary>Details (6)</summary><ul><li>Adapter · Wi-Fi</li><li>IPv4 · 192.168.1.84</li><li>Gateway · 192.168.1.1</li><li>Gateway ping · OK (12 ms)</li><li>DNS (example.com) · Unavailable</li><li>Microsoft connectivity test · OK</li></ul></details>
+</article>
+<article class="fail">
+  <div class="heading"><span class="badge">FAIL</span>
+  <h3>Windows Update</h3></div>
+  <p>Last update 104 days ago; 12 pending.</p><div class="tip"><strong>What to do</strong>Open Settings → Windows Update and install pending updates, then restart.</div><details><summary>Details (14)</summary><ul><li>Last installed update · 2026-08-18 (104 days ago)</li><li>Pending updates · 12</li><li>Security update KB5000000</li><li>Security update KB5000001</li><li>Security update KB5000002</li><li>Security update KB5000003</li><li>Security update KB5000004</li><li>Security update KB5000005</li><li>Security update KB5000006</li><li>Security update KB5000007</li><li>Security update KB5000008</li><li>Security update KB5000009</li><li>Security update KB5000010</li><li>Security update KB5000011</li></ul></details>
+</article>
+<article class="fail">
+  <div class="heading"><span class="badge">FAIL</span>
+  <h3>Windows services</h3></div>
+  <p>3 stopped automatic services need review.</p><div class="tip"><strong>What to do</strong>In services.msc, check why the service stopped. If it is a core Windows service, set it back to Automatic and start it, or run sfc /scannow if it keeps stopping.</div><details><summary>Details (3)</summary><ul><li>SysMain · Automatic, stopped</li><li>Windows Search (WSearch) · Automatic, stopped</li><li>Microsoft Defender Antivirus Service (WinDefend) · Automatic, stopped · Critical</li></ul></details>
+</article>
+<article class="fail">
+  <div class="heading"><span class="badge">FAIL</span>
+  <h3>Battery health</h3></div>
+  <p>Battery health is 54.1% of design capacity.</p><div class="tip"><strong>What to do</strong>A worn battery may need replacement. Calibrate by a full charge, and check Windows Settings → System → Power.</div><details><summary>Details (3)</summary><ul><li>Charge · 22%</li><li>State · Discharging</li><li>Capacity · 30.4 Wh full charge / 56.2 Wh design</li></ul></details>
+</article>
+<article class="fail">
+  <div class="heading"><span class="badge">FAIL</span>
+  <h3>Microsoft Defender</h3></div>
+  <p>Real-time protection or antivirus is off.</p><div class="tip"><strong>What to do</strong>Open Windows Security → Virus &amp; threat protection, turn on real-time protection, and click Check for updates.</div><details><summary>Details (3)</summary><ul><li>Real-time protection · Off</li><li>Antivirus · On</li><li>Signatures · 2026-11-02 (28 days ago)</li></ul></details>
+</article>
+</section>
+<footer><p>PC Health Check — read-only diagnostics. This report does not change any system settings.</p><p>Generated for personal / helpdesk use.</p></footer>
+</main>
+</body>
+</html>

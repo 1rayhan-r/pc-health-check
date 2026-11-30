@@ -50,7 +50,7 @@ def run(ctx: Context) -> CheckResult:
         status, summary = Status.WARN, "Protection is on, but the signature date is unavailable."
     else:
         status = high(age, 7, 14)
-        summary = f"Protection is on and signatures are {age} days old."
+        summary = f"Protection is on and signatures are {age} day{'' if age == 1 else 's'} old."
     return CheckResult(
         ID, NAME, status, summary, "" if status is Status.PASS else SUGGESTION, details
     )
